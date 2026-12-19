@@ -1,0 +1,37 @@
+name: Test transit search
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONPATH: python
+      RUNS: 1
+      BENCH_OUT: build/ci.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy astropy playwright
+      - run: python -m playwright install chromium
+      - run: rustup target add wasm32-unknown-unknown
+      - run: tools/toolchain.sh && tools/native.sh
+      - run: python tests/check.py && node tests/parity.cjs
+      - run: tools/web.sh && node tests/parity.cjs
+      - run: python tools/benchmark.py
+      - run: python tests/site.py
+  proof:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: tools/prove.sh
+      - run: TRANSIT_BIN=bazel-bin/engine/transit node tests/parity.cjs
