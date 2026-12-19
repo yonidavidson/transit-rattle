@@ -72,7 +72,15 @@ with sync_playwright() as harness:
             page.wait_for_selector('#run:enabled')
             assert page.is_visible('#raw')
             page.evaluate("document.querySelector('video').muted=true;document.querySelector('video').play()")
-            page.wait_for_function("document.querySelector('video').currentTime>0.1")
+            page.wait_for_function("document.querySelector('#spoken').textContent.includes('two planets')")
+            page.evaluate("document.querySelector('video').pause()")
+            assert page.locator('.chapters button').count()==4
+            assert page.locator('video').evaluate('v => v.textTracks[0].cues.length') == 49
+            assert abs(page.locator('video').evaluate('v => v.duration') - 161.792) < .05
+            page.click('#captions')
+            assert page.inner_text('#spoken') == ''
+            page.click('#captions')
+            page.wait_for_function("document.querySelector('#spoken').textContent.includes('two planets')")
         assert page.locator('#timings tr').count()==3
         fits()
         assert not errors,errors

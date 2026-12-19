@@ -1,110 +1,169 @@
 WEBVTT
 
-00:00:00.450 --> 00:00:02.269
-This is the light of a distant star.
+00:00:00.733 --> 00:00:03.933
+Can you spot two planets
+by watching a single star?
 
-00:00:02.269 --> 00:00:04.728
-Somewhere in the flicker, two planets are hiding.
+00:00:03.993 --> 00:00:06.508
+We wrote a search in Rattle to find them.
 
-00:00:04.728 --> 00:00:07.187
-Can you find them using only brightness and time?
+00:00:06.568 --> 00:00:09.408
+Along the way, we asked a second question.
 
-00:00:08.700 --> 00:00:12.438
-When a planet crosses the face of its star, it blocks a little light.
+00:00:09.468 --> 00:00:11.648
+How do we know the code got it right?
 
-00:00:12.438 --> 00:00:14.201
-Astronomers call this a transit.
+00:00:12.283 --> 00:00:15.548
+Watch the light as the planet passes
+in front of the star.
 
-00:00:14.201 --> 00:00:16.230
-With every orbit, the shadow returns.
+00:00:15.608 --> 00:00:17.523
+That little dip is a transit.
 
-00:00:17.742 --> 00:00:20.236
-Kepler observed this star for nearly four years.
+00:00:17.583 --> 00:00:20.148
+One orbit later, it happens again.
 
-00:00:20.236 --> 00:00:21.712
-These are real measurements.
+00:00:20.783 --> 00:00:24.323
+Now look at the real data
+from the Kepler space telescope.
 
-00:00:21.712 --> 00:00:23.494
-The gaps are missing observations.
+00:00:24.383 --> 00:00:26.573
+Each dot is a brightness reading.
 
-00:00:23.494 --> 00:00:26.396
-We've removed slow trends so we can look for brief dips.
+00:00:26.633 --> 00:00:29.190
+Somewhere in that noise are two rhythms.
 
-00:00:27.908 --> 00:00:31.481
-Imagine cutting the timeline into equal strips, then stacking them.
+00:00:29.799 --> 00:00:33.689
+Imagine cutting the timeline
+into equal strips and stacking them.
 
-00:00:31.481 --> 00:00:35.475
-If we guess the wrong orbital period, the shadows fall in different places.
+00:00:33.749 --> 00:00:36.754
+Guess the wrong length,
+and the dips drift apart.
 
-00:00:35.475 --> 00:00:37.156
+00:00:36.814 --> 00:00:39.107
 Get it right, and they line up.
 
-00:00:38.658 --> 00:00:41.864
-Our program tries a short dip at every position in the stack.
+00:00:39.712 --> 00:00:40.827
+Here's the catch.
 
-00:00:41.864 --> 00:00:45.535
-It compares the brightness inside the box with the brightness outside.
+00:00:40.887 --> 00:00:42.797
+What if we cut right through a dip?
 
-00:00:45.535 --> 00:00:48.172
-A deeper, more consistent dip gets a higher score.
+00:00:42.857 --> 00:00:44.922
+Half of it ends up on each side.
 
-00:00:49.700 --> 00:00:51.409
-We wrote that search in Rattle.
+00:00:44.982 --> 00:00:48.107
+Our search has to join those edges
+back together.
 
-00:00:51.409 --> 00:00:55.042
-Here are ten thousand and one guesses, from eight days to eighteen.
+00:00:48.737 --> 00:00:52.827
+Think of an orbit as eight slots,
+numbered zero through seven.
 
-00:00:55.042 --> 00:00:58.194
-One peak stands out, at thirteen point seven two two days.
+00:00:52.887 --> 00:00:56.352
+After seven, the code has to return to zero.
 
-00:00:59.700 --> 00:01:01.800
-Stack the observations at that period.
+00:00:56.412 --> 00:01:00.607
+Jumping to one would still be in bounds,
+but we'd skip part of the dip.
 
-00:01:01.800 --> 00:01:05.353
-The line drops by about four hundred and sixty parts per million.
+00:01:01.245 --> 00:01:05.285
+Rattle is a programming language
+that lets us put that rule in the code.
 
-00:01:05.353 --> 00:01:08.206
-This small, repeating shadow belongs to Kepler-69 b.
+00:01:05.345 --> 00:01:07.110
+It's called a contract.
 
-00:01:09.742 --> 00:01:12.849
-Now set aside the measurements around each of those crossings.
+00:01:07.170 --> 00:01:11.410
+The proof checker verifies the wraparound
+for every valid grid size.
 
-00:01:12.849 --> 00:01:15.365
-That leaves more than fifty seven thousand points.
+00:01:11.470 --> 00:01:14.648
+If an edit breaks that rule,
+the proof fails.
 
-00:01:15.365 --> 00:01:17.732
-Could a slower planet be hiding in what's left?
+00:01:15.211 --> 00:01:16.476
+Back to the star.
 
-00:01:19.242 --> 00:01:22.962
-This time we search from two hundred to two hundred and seventy days.
+00:01:16.536 --> 00:01:21.401
+We slide a box along each folded curve,
+looking for a drop in brightness.
 
-00:01:22.962 --> 00:01:26.257
-With far fewer crossings to work with, a second peak appears.
+00:01:21.461 --> 00:01:25.982
+The strongest dip repeats every 13.722 days.
 
-00:01:26.257 --> 00:01:28.861
-Two hundred and forty two point four seven days.
+00:01:26.587 --> 00:01:28.577
+Here's that dip in the measurements.
 
-00:01:30.367 --> 00:01:34.029
-Only a hundred and thirty three measurements fall inside this box.
+00:01:28.637 --> 00:01:32.202
+It belongs to the known planet Kepler-69 b.
 
-00:01:34.029 --> 00:01:37.364
-Together they reveal the much fainter shadow of Kepler-69 c.
+00:01:32.262 --> 00:01:36.107
+Let's set those crossings aside
+and look for a slower rhythm.
 
-00:01:38.867 --> 00:01:40.836
-We repeated the search with Astropy.
+00:01:36.716 --> 00:01:41.871
+This time, the peak lands at 242.47 days.
 
-00:01:40.836 --> 00:01:46.692
-Both programs chose the same orbital periods on these grids, even though their estimates of the depth differ.
+00:01:41.931 --> 00:01:45.571
+Just 133 readings fall inside the dip.
 
-00:01:46.692 --> 00:01:48.928
-A peak alone cannot confirm a new planet.
+00:01:45.631 --> 00:01:49.023
+That's the second planet, Kepler-69 c.
 
-00:01:50.450 --> 00:01:51.918
-Try the experiment yourself.
+00:01:49.636 --> 00:01:52.501
+Astropy found the same two periods.
 
-00:01:51.918 --> 00:01:53.336
-Add noise to the telescope.
+00:01:52.561 --> 00:01:56.926
+On the second search, Astropy took
+about six seconds on our machine.
 
-00:01:53.336 --> 00:01:57.234
-Find the first shadow, hide it, and see if you can still recover the second.
+00:01:56.986 --> 00:01:59.776
+Our native Rattle code took
+just under four.
+
+00:01:59.836 --> 00:02:02.901
+That's 43% less time in this benchmark.
+
+00:02:02.961 --> 00:02:06.523
+We timed a separate build
+with proof checking turned off.
+
+00:02:07.111 --> 00:02:12.176
+Your browser runs the same calculations
+locally, using WebAssembly.
+
+00:02:12.236 --> 00:02:16.726
+We compared all six outputs
+for over 29,000 trial periods.
+
+00:02:16.786 --> 00:02:19.482
+Every value matched the native program.
+
+00:02:20.134 --> 00:02:21.474
+So what did we prove?
+
+00:02:21.534 --> 00:02:24.274
+We proved that the code wraps around
+correctly.
+
+00:02:24.334 --> 00:02:25.774
+But look at this peak.
+
+00:02:25.834 --> 00:02:28.324
+This time we fed the search pure noise.
+
+00:02:28.384 --> 00:02:31.107
+A peak alone can't confirm a planet.
+
+00:02:31.712 --> 00:02:33.827
+Try it with Kepler-69.
+
+00:02:33.887 --> 00:02:36.252
+Find the first planet, then hide it.
+
+00:02:36.312 --> 00:02:39.732
+How much noise can you add
+before you lose the second one?
 

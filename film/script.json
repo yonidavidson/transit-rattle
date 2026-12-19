@@ -1,14 +1,121 @@
 [
- ["One star. Two shadows.","This is the light of a distant star. Somewhere in the flicker, two planets are hiding. Can you find them using only brightness and time?"],
- ["A moving shadow","When a planet crosses the face of its star, it blocks a little light. Astronomers call this a transit. With every orbit, the shadow returns."],
- ["Four years of light","Kepler observed this star for nearly four years. These are real measurements. The gaps are missing observations. We've removed slow trends so we can look for brief dips."],
- ["Stack the orbits","Imagine cutting the timeline into equal strips, then stacking them. If we guess the wrong orbital period, the shadows fall in different places. Get it right, and they line up."],
- ["The box test","Our program tries a short dip at every position in the stack. It compares the brightness inside the box with the brightness outside. A deeper, more consistent dip gets a higher score."],
- ["A peak at 13.722 days","We wrote that search in Rattle. Here are ten thousand and one guesses, from eight days to eighteen. One peak stands out, at thirteen point seven two two days."],
- ["Kepler-69 b","Stack the observations at that period. The line drops by about four hundred and sixty parts per million. This small, repeating shadow belongs to Kepler sixty nine b."],
- ["Take away the first signal","Now set aside the measurements around each of those crossings. That leaves more than fifty seven thousand points. Could a slower planet be hiding in what's left?"],
- ["A much longer orbit","This time we search from two hundred to two hundred and seventy days. With far fewer crossings to work with, a second peak appears. Two hundred and forty two point four seven days."],
- ["Kepler-69 c","Only a hundred and thirty three measurements fall inside this box. Together they reveal the much fainter shadow of Kepler sixty nine c."],
- ["Check the result","We repeated the search with Astro Pie. Both programs chose the same orbital periods on these grids, even though their estimates of the depth differ. A peak alone cannot confirm a new planet."],
- ["Your turn","Try the experiment yourself. Add noise to the telescope. Find the first shadow, hide it, and see if you can still recover the second."]
+  {
+    "id": "open", "title": "One star. Two shadows.",
+    "cues": [
+      "Can you spot two planets\nby watching a single star?",
+      "We wrote a search in Rattle to find them.",
+      "Along the way, we asked a second question.",
+      "How do we know the code got it right?"
+    ]
+  },
+  {
+    "id": "transit", "title": "A passing shadow",
+    "cues": [
+      "Watch the light as the planet passes\nin front of the star.",
+      "That little dip is a transit.",
+      "One orbit later, it happens again."
+    ]
+  },
+  {
+    "id": "light", "title": "Nearly four years of starlight",
+    "cues": [
+      "Now look at the real data\nfrom the Kepler space telescope.",
+      "Each dot is a brightness reading.",
+      "Somewhere in that noise are two rhythms."
+    ]
+  },
+  {
+    "id": "fold", "title": "How long is one orbit?",
+    "cues": [
+      "Imagine cutting the timeline\ninto equal strips and stacking them.",
+      "Guess the wrong length,\nand the dips drift apart.",
+      "Get it right, and they line up."
+    ]
+  },
+  {
+    "id": "seam", "title": "One dip, split in two",
+    "cues": [
+      "Here's the catch.",
+      "What if we cut right through a dip?",
+      "Half of it ends up on each side.",
+      "Our search has to join those edges\nback together."
+    ]
+  },
+  {
+    "id": "bins", "title": "Why use Rattle?",
+    "cues": [
+      "Think of an orbit as eight slots,\nnumbered zero through seven.",
+      "After seven, the code has to return to zero.",
+      "Jumping to one would still be in bounds,\nbut we'd skip part of the dip."
+    ]
+  },
+  {
+    "id": "contract", "title": "A rule the build can check",
+    "cues": [
+      "Rattle is a programming language\nthat lets us put that rule in the code.",
+      "It's called a contract.",
+      "The proof checker verifies the wraparound\nfor every valid grid size.",
+      "If an edit breaks that rule,\nthe proof fails."
+    ]
+  },
+  {
+    "id": "search", "title": "The first planet",
+    "cues": [
+      "Back to the star.",
+      "We slide a box along each folded curve,\nlooking for a drop in brightness.",
+      "The strongest dip repeats every 13.722 days."
+    ]
+  },
+  {
+    "id": "mask", "title": "Hide the first shadow",
+    "cues": [
+      "Here's that dip in the measurements.",
+      "It belongs to the known planet Kepler-69 b.",
+      "Let's set those crossings aside\nand look for a slower rhythm."
+    ]
+  },
+  {
+    "id": "second", "title": "The second planet",
+    "cues": [
+      "This time, the peak lands at 242.47 days.",
+      "Just 133 readings fall inside the dip.",
+      "That's the second planet, Kepler-69 c."
+    ]
+  },
+  {
+    "id": "timing", "title": "Same period. How much time?",
+    "cues": [
+      "Astropy found the same two periods.",
+      "On the second search, Astropy took\nabout six seconds on our machine.",
+      "Our native Rattle code took\njust under four.",
+      "That's 43% less time in this benchmark.",
+      "We timed a separate build\nwith proof checking turned off."
+    ]
+  },
+  {
+    "id": "browser", "title": "From the lab to your phone",
+    "cues": [
+      "Your browser runs the same calculations\nlocally, using WebAssembly.",
+      "We compared all six outputs\nfor over 29,000 trial periods.",
+      "Every value matched the native program."
+    ]
+  },
+  {
+    "id": "noise", "title": "Even noise has a strongest peak",
+    "cues": [
+      "So what did we prove?",
+      "We proved that the code wraps around\ncorrectly.",
+      "But look at this peak.",
+      "This time we fed the search pure noise.",
+      "A peak alone can't confirm a planet."
+    ]
+  },
+  {
+    "id": "try", "title": "Try it yourself",
+    "cues": [
+      "Try it with Kepler-69.",
+      "Find the first planet, then hide it.",
+      "How much noise can you add\nbefore you lose the second one?"
+    ]
+  }
 ]

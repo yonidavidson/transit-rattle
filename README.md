@@ -1,10 +1,16 @@
 # Transit Rattle
 
-[**Open the interactive lab**](https://yonidavidson.github.io/transit-rattle/) · [Watch the two-minute film](https://yonidavidson.github.io/transit-rattle/#film) · [Validation report](validation/REPORT.md) · [CI](https://github.com/yonidavidson/transit-rattle/actions)
+[**Open the interactive lab**](https://yonidavidson.github.io/transit-rattle/) · [Watch the 2:42 film](https://yonidavidson.github.io/transit-rattle/#film) · [Validation report](validation/REPORT.md) · [CI](https://github.com/yonidavidson/transit-rattle/actions)
 
 A small, independent [Box Least Squares](https://doi.org/10.1051/0004-6361:20020802) transit search written in [Rattle](https://github.com/anthropics/rattle). Recover two known planets from one noisy Kepler light curve. Then add noise, hide a transit, or run the engine on your own measurements.
 
 [![One star. Two shadows. Watch the narrated film.](docs/poster.jpg)](https://yonidavidson.github.io/transit-rattle/#film)
+
+## Why Rattle?
+
+A dip can straddle the end and start of an orbit. In an eight-slot grid, the search must move from slot 7 to slot 0. A jump to slot 1 would stay in bounds while skipping part of the dip. We put the exact wraparound rule in [the source](engine/src/bls.rt) and checked it with Rattle. In a separate copy, we made that mistake on purpose. The checker flagged the broken rule. [Reproduce the test](film/README.md#the-wraparound-test) or [watch the example at 0:39](https://yonidavidson.github.io/transit-rattle/transit.mp4?v=2#t=39.417).
+
+On the second Kepler-69 search, our native build took **3.59 seconds** versus **6.32 seconds** for Astropy, a 43% reduction in median search time on this machine. Both picked 242.47 days. The timing used a separate build with proof checking off. The two methods use different binning, so this comparison cannot isolate the effect of the language. The browser build matched all six native outputs on 29,003 trials in our tests.
 
 ## Try the experiment
 

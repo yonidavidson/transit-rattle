@@ -314,7 +314,8 @@ $("save").onclick = () => {
     "period_days," +
     (key === "local" ? "epoch_days" : "epoch_bkjd") +
     ",duration_days,depth_ppm,score,n_in\n";
-  for (let i = 0; i < result.rows.length; i += 6) csv += result.rows.subarray(i, i + 6).join(",") + "\n";
+  for (let i = 0; i < result.rows.length; i += 6)
+    csv += result.rows.subarray(i, i + 6).join(",") + "\n";
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
   a.download = stage + "-" + sigma + "ppm-scan.csv";
@@ -477,7 +478,58 @@ fetchData("benchmark.json", true)
     }
   })
   .catch(
-    () => ($("takeaway").textContent = "Detailed timings are available in the validation report below."),
+    () =>
+      ($("takeaway").textContent = "Detailed timings are available in the validation report below."),
   );
 $("proof").textContent =
-  "The full Rattle build passed its proof checks, including contracts for bin indices and transit widths. A separate mathematical model checks that a scan chooses the first highest score. Timings use a different build compiled without proof checking. The browser uses Rust compiled to WebAssembly.";
+  "The full native build passed its proof checks for bin indices, transit widths and wraparound. A separate mathematical model checks that a scan chooses the first highest score. These guarantees cover specific rules in the program. The full numerical search still needs testing.";
+
+const movie = $("movie");
+// Keep captions clear of diagrams and playback controls on small screens.
+// In full screen the browser draws the same WebVTT track over the movie.
+const track = movie.querySelector("track").track;
+const cc = $("captions");
+function displayCaption() {
+  $("spoken").textContent = track.mode === "hidden" ? track.activeCues?.[0]?.text || "" : "";
+  cc.setAttribute("aria-pressed", String(track.mode !== "disabled"));
+}
+function placeCaptions() {
+  if (track.mode !== "disabled") {
+    track.mode =
+      document.fullscreenElement === movie || movie.webkitDisplayingFullscreen ? "showing" : "hidden";
+  }
+  displayCaption();
+}
+track.mode = "hidden";
+track.addEventListener("cuechange", displayCaption);
+movie.textTracks.addEventListener("change", displayCaption);
+movie.addEventListener("play", () => (cc.parentElement.hidden = false));
+document.addEventListener("fullscreenchange", placeCaptions);
+movie.addEventListener("webkitbeginfullscreen", placeCaptions);
+movie.addEventListener("webkitendfullscreen", placeCaptions);
+cc.onclick = () => {
+  track.mode = track.mode === "disabled" ? "hidden" : "disabled";
+  displayCaption();
+};
+
+const chapters = [...document.querySelectorAll(".chapters [data-start]")];
+function showChapter() {
+  const active = chapters
+    .filter((button) => Number(button.dataset.start) <= movie.currentTime + 0.01)
+    .at(-1);
+  for (const button of chapters) {
+    if (active === button) button.setAttribute("aria-current", "true");
+    else button.removeAttribute("aria-current");
+  }
+}
+movie.addEventListener("timeupdate", showChapter);
+movie.addEventListener("playing", () => ($("play-error").hidden = true));
+for (const button of chapters) {
+  button.onclick = () => {
+    movie.currentTime = Number(button.dataset.start);
+    movie.play().catch((error) => {
+      if (error.name !== "AbortError") $("play-error").hidden = false;
+    });
+    movie.scrollIntoView({ block: "nearest" });
+  };
+}

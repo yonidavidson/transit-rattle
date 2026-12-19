@@ -11,10 +11,16 @@
     <meta name="theme-color" content="#080e17" />
     <link rel="icon" href="icon.svg" />
     <meta property="og:image" content="https://yonidavidson.github.io/transit-rattle/poster.jpg" />
-    <link rel="preload" href="fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="preload"
+      href="fonts/InstrumentSerif-Regular.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css?v=2" />
     <script defer src="core.js"></script>
-    <script defer src="lab.js"></script>
+    <script defer src="lab.js?v=2"></script>
   </head>
   <body>
     <header id="home">
@@ -42,7 +48,7 @@
             <div class="actions">
               <a class="primary" id="launch" href="#lab">Scan Kepler-69 <span>↓</span></a
               ><a href="#film" class="watch"
-                ><b aria-hidden="true"></b> Watch film <small>2:00</small></a
+                ><b aria-hidden="true"></b> Watch film <small>2:42</small></a
               >
             </div>
           </div>
@@ -228,12 +234,15 @@
             </svg>
             <h3>1. Pick a period</h3>
             <p>
-              Try an orbital period, for example 14 days. Cut the light curve into strips of that length.
+              Try an orbital period, for example 14 days. Cut the light curve into strips of that
+              length.
             </p>
           </article>
           <article>
             <svg viewBox="0 0 300 90" aria-hidden="true">
-              <path d="M8 15h116l8 22h30l9-22h121M8 32h116l8 22h30l9-22h121M8 49h116l8 22h30l9-22h121" />
+              <path
+                d="M8 15h116l8 22h30l9-22h121M8 32h116l8 22h30l9-22h121M8 49h116l8 22h30l9-22h121"
+              />
               <path class="warm" d="M122 6v75m50-75v75" />
             </svg>
             <h3>2. Stack the strips</h3>
@@ -258,8 +267,8 @@
         </div>
         <p class="note">
           The search uses equal weights and fixed phase bins. Pulsating stars, eclipsing stars and
-          instrument effects can also create repeating dips. These examples revisit known planets. A peak
-          alone cannot confirm a planet.
+          instrument effects can also create repeating dips. These examples revisit known planets. A
+          peak alone cannot confirm a planet.
         </p>
         <a href="https://github.com/yonidavidson/transit-rattle/blob/main/validation/REPORT.md"
           >Read the method and its limits ↗</a
@@ -286,11 +295,21 @@
         </table>
         <p class="note">
           Median search time from five paired runs on one Linux x86-64 machine, excluding file input and
-          plotting. Astropy uses its fast BLS method. Your phone runs a separate Rust/Wasm build of the
-          same numerical source. The time in the lab measures your device.
+          plotting. The native timing used a build with proof checking off. Astropy uses its fast BLS
+          method. Your phone runs a separate Rust/Wasm build of the same numerical source. The time in
+          the lab measures your device.
         </p>
         <details>
-          <summary>What did we verify?</summary>
+          <summary>What does Rattle prove?</summary>
+          <p>
+            Split an orbit into eight slots. After slot 7, the search must return to slot 0. Going to
+            slot 1 would stay in bounds and skip a measurement group. We tried that edit in a separate
+            copy. Rattle flagged the broken rule in <code>next_bin</code>.
+            <a
+              href="https://github.com/yonidavidson/transit-rattle/blob/main/film/README.md#the-wraparound-test"
+              >Reproduce the check ↗</a
+            >
+          </p>
           <p id="proof"></p>
           <p>
             We compared all six numerical outputs across 29,003 trial periods between native Rattle and
@@ -306,19 +325,38 @@
         <div>
           <div class="kicker">04 &nbsp; / &nbsp; The film</div>
           <h2>One star.<br /><em>Two shadows.</em></h2>
-          <p>Follow the search from a noisy light curve to two distinct orbits.</p>
-          <a href="transit.mp4" download>Download film ↓</a>
+          <p>
+            Watch a transit split across two orbits. See how Rattle catches a coding mistake that would
+            skip part of the dip.
+          </p>
+          <a href="transit.mp4?v=2" download="transit.mp4">Download film ↓</a>
         </div>
-        <video
-          controls
-          playsinline
-          preload="none"
-          poster="poster.jpg"
-          aria-label="One star, two shadows"
-        >
-          <source src="transit.mp4" type="video/mp4" />
-          <track default label="English" kind="captions" srclang="en" src="captions.vtt" />
-        </video>
+        <div class="player">
+          <video
+            id="movie"
+            controls
+            playsinline
+            preload="none"
+            poster="poster.jpg?v=2"
+            aria-label="One star, two shadows"
+          >
+            <source src="transit.mp4?v=2" type="video/mp4" />
+            <track default label="English" kind="captions" srclang="en" src="captions.vtt?v=2" />
+          </video>
+          <div class="subtitles" hidden>
+            <span id="spoken"></span>
+            <button id="captions" type="button" aria-pressed="true" aria-label="English captions">
+              CC
+            </button>
+          </div>
+          <div class="chapters" role="group" aria-label="Play a chapter">
+            <button data-start="0"><span>0:00</span> The search</button>
+            <button data-start="39.417" id="why-rattle"><span>0:39</span> Why Rattle?</button>
+            <button data-start="109.333"><span>1:49</span> Speed test</button>
+            <button data-start="139.792"><span>2:20</span> Limits of proof</button>
+          </div>
+          <p id="play-error" role="status" hidden>Press play on the video to continue.</p>
+        </div>
       </section>
     </main>
     <footer>
