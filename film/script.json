@@ -1,0 +1,14 @@
+[
+ ["One star. Two shadows.","This is the light of a distant star. Somewhere in the flicker, two planets are hiding. Can you find them using only brightness and time?"],
+ ["A moving shadow","When a planet crosses the face of its star, it blocks a little light. Astronomers call this a transit. With every orbit, the shadow returns."],
+ ["Four years of light","Kepler observed this star for nearly four years. These are real measurements. The gaps are missing observations. We've removed slow trends so we can look for brief dips."],
+ ["Stack the orbits","Imagine cutting the timeline into equal strips, then stacking them. If we guess the wrong orbital period, the shadows fall in different places. Get it right, and they line up."],
+ ["The box test","Our program tries a short dip at every position in the stack. It compares the brightness inside the box with the brightness outside. A deeper, more consistent dip gets a higher score."],
+ ["A peak at 13.722 days","We wrote that search in Rattle. Here are ten thousand and one guesses, from eight days to eighteen. One peak stands out, at thirteen point seven two two days."],
+ ["Kepler-69 b","Stack the observations at that period. The line drops by about four hundred and sixty parts per million. This small, repeating shadow belongs to Kepler sixty nine b."],
+ ["Take away the first signal","Now set aside the measurements around each of those crossings. That leaves more than fifty seven thousand points. Could a slower planet be hiding in what's left?"],
+ ["A much longer orbit","This time we search from two hundred to two hundred and seventy days. With far fewer crossings to work with, a second peak appears. Two hundred and forty two point four seven days."],
+ ["Kepler-69 c","Only a hundred and thirty three measurements fall inside this box. Together they reveal the much fainter shadow of Kepler sixty nine c."],
+ ["Check the result","We repeated the search with Astro Pie. Both programs chose the same orbital periods on these grids, even though their estimates of the depth differ. A peak alone cannot confirm a new planet."],
+ ["Your turn","Try the experiment yourself. Add noise to the telescope. Find the first shadow, hide it, and see if you can still recover the second."]
+]

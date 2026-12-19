@@ -1,0 +1,27 @@
+{
+  "0": {
+    "recovered": 0,
+    "total": 20,
+    "median_score": 4.457128515780733
+  },
+  "100": {
+    "recovered": 12,
+    "total": 20,
+    "median_score": 4.995311363934778
+  },
+  "200": {
+    "recovered": 20,
+    "total": 20,
+    "median_score": 8.657772802552119
+  },
+  "400": {
+    "recovered": 20,
+    "total": 20,
+    "median_score": 16.30914801728884
+  },
+  "800": {
+    "recovered": 20,
+    "total": 20,
+    "median_score": 27.796910174843106
+  }
+}

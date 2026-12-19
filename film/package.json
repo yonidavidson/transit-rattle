@@ -1,0 +1,1 @@
+{"name":"transit-film","version":"0.1.0","private":true,"description":"Animated transit plots from the native search","dependencies":{"@napi-rs/canvas":"0.1.80"}}
