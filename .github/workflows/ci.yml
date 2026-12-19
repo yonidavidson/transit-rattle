@@ -28,9 +28,10 @@ jobs:
 
       - name: Build and smoke-test the Python wheel
         run: |
+          unset PYTHONPATH
           python -m pip wheel --no-deps --wheel-dir build/dist .
-          python -m pip install --no-deps build/dist/*.whl
-          PYTHONPATH="" TRANSIT_BIN="$PWD/build/transit" python examples/two_planets.py
+          python -m pip install --no-deps --target build/wheel-test build/dist/*.whl
+          PYTHONPATH="$PWD/build/wheel-test" TRANSIT_BIN="$PWD/build/transit" python examples/two_planets.py
       - name: Package the fast Linux build and wheel
         run: |
           mkdir -p build/kit
