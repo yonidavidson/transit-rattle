@@ -392,4 +392,4 @@ fetchData("benchmark.json", true)
     () => ($("takeaway").textContent = "Detailed timings are available in the validation report below."),
   );
 $("proof").textContent =
-  "The Rattle source specifies bounds for bin indices and transit widths. The experimental benchmark binary was built without a proof verdict. The browser uses Rust compiled to WebAssembly.";
+  "The full Rattle build passed its proof checks, including contracts for bin indices and transit widths. A separate mathematical model checks that a scan chooses the first highest score. Timings use a different build compiled without proof checking. The browser uses Rust compiled to WebAssembly.";

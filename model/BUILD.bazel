@@ -1,0 +1,9 @@
+load("@rattle//bazel:antt.bzl", "antt_library")
+load("@rattle//bazel:proofs.bzl", "rattle_logic")
+
+antt_library(name = "search")
+
+rattle_logic(
+    name = "checked",
+    libraries = {":search": "Search"},
+)

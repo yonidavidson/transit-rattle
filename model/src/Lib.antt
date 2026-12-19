@@ -1,0 +1,86 @@
+-- Discrete reference model. This file makes no assumption about planet labels.
+-- The phase here uses exact integer time ticks. The engine uses f64.
+from Prim.Native.Nat use suc, zero, ℕ, ◌%◌, ◌*◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌≤◌
+from native.Bool use ltb
+from native.Nat use div-lt_iff_lt-mul, mod-lt, mul-lt-mul_of_pos_left
+from std.Bool use cond
+from std.Logic use ◌⊎◌
+from std.Path use ◌≡◌
+
+pub bucket : ℕ → ℕ → ℕ → ℕ
+bucket ticks period bins = bins * (ticks % period) / period
+
+pub bucket_bound : (t p b : ℕ) → zero < p → zero < b → bucket t p b < b
+unfolding bucket
+bucket_bound t p b hp hb =
+    (div-lt_iff_lt-mul hp).1 (mul-lt-mul_of_pos_left (mod-lt t hp) hb)
+
+pub advance : ℕ → ℕ → ℕ
+advance i b = cond (ltb (i + 1) b) (i + 1) 0
+
+pub advance_bound : (i b : ℕ) → 0 < b → advance i b < b
+unfolding advance
+advance_bound i b h = grind
+
+pub update_count : (n inside leaving entering : ℕ) → inside ≤ n →
+    leaving ≤ inside → entering ≤ n - inside → inside - leaving + entering ≤ n
+update_count n inside leaving entering a b c = omega
+
+-- A score is represented by its ordinal rank, with equal scores tied.
+-- A scan through n is inclusive and contains n + 1 trials.
+pub best : (ℕ → ℕ) → ℕ → ℕ
+best score zero = 0
+best score (suc n) =
+    cond (ltb (score (best score n)) (score (suc n))) (suc n) (best score n)
+
+pub selected : (score : ℕ → ℕ) (n : ℕ) → best score n ≤ n
+unfolding best
+selected score zero = omega
+selected score (suc n) = grind (selected score n)
+
+pub dominates : (score : ℕ → ℕ) (n i : ℕ) → i ≤ n → score i ≤ score (best score n)
+unfolding best
+dominates score zero i h = grind
+dominates score (suc n) i h = grind (dominates score n i)
+
+-- Earlier equal maxima cannot be displaced by a later trial.
+pub earliest : (score : ℕ → ℕ) (n i : ℕ) →
+    i ≤ n → score i ≡ score (best score n) → best score n ≤ i
+unfolding best
+earliest score zero i h e = omega
+earliest score (suc n) i h e =
+    grind (earliest score n i, dominates score n i, selected score n)
+
+-- A worker divides [0,count) into adjacent chunks [0,cut) and [cut,count).
+-- Every trial belongs to exactly one chunk. By repeated splitting this
+-- covers any subdivision of the grid, including the final short chunk.
+pub covers : (count cut i : ℕ) → cut ≤ count → i < count →
+    (i < cut) ⊎ ((cut ≤ i) × (i < count))
+covers count cut i h e = grind
+
+pub disjoint : (cut i : ℕ) → i < cut → cut ≤ i → ⊥
+disjoint cut i h e = omega
+
+pub row_offset : (begin end i col : ℕ) → begin ≤ i → i < end → col < 6 →
+    6 * (i - begin) + col < 6 * (end - begin)
+row_offset begin end i col h e d = omega
+
+-- Mirror the saturating guards in the numerical kernel.
+pub clamp_bin : ℕ → ℕ → ℕ
+clamp_bin i b = cond (ltb b 1) 0 (cond (ltb i b) i (b - 1))
+
+pub clamp_width : ℕ → ℕ → ℕ
+clamp_width w b = cond (ltb b 2) 0 (cond (ltb w 1) 1 (clamp_bin w b))
+
+pub valid_bin : (i b : ℕ) → 0 < b → clamp_bin i b < b
+unfolding clamp_bin
+valid_bin i b h = grind
+
+pub valid_width : (w b : ℕ) → 2 ≤ b →
+    (0 < clamp_width w b) × (clamp_width w b < b)
+unfolding clamp_bin clamp_width
+valid_width w b h = grind
+
+pub preserve_width : (w b : ℕ) → 0 < w → w < b → clamp_width w b ≡ w
+unfolding clamp_bin clamp_width
+preserve_width w b h e = grind

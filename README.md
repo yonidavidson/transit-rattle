@@ -35,7 +35,9 @@ tools/native.sh
 (echo '8 18 10001 1024 0 .09 .12 .15 .18 .22' && cat docs/data/k69.csv) | build/transit
 ```
 
-The quick build uses `--unproved -O3`. The binary used for timings has **no proof verdict**. The separate Bazel build in [tools/prove.sh](tools/prove.sh) attempts the proof pipeline, including the standard library. It requires Bazelisk and substantial memory. See the [scope of verification](validation/REPORT.md#verification).
+The [full Rattle build passed its theorem and verdict checks](https://github.com/yonidavidson/transit-rattle/actions/runs/50521779665/job/155888539567). That executable matched the browser results across 29,003 trial periods. A [separate mathematical model](model/src/Lib.antt) checks discrete properties including the earliest maximum on a finite grid.
+
+The quick build uses `--unproved -O3`. The binary used for timings has **no proof verdict**. The separate Bazel build in [tools/prove.sh](tools/prove.sh) runs the proof pipeline, including the standard library. It requires Bazelisk and substantial memory. Run `tools/math.sh` to check just the discrete model. See the [scope of verification](validation/REPORT.md#verification).
 
 The first input line gives the low and high periods in days, number of trials, phase bins, output mode (0 for best or 1 for all), then one or more durations in days. Follow it with sorted time and flux pairs, optionally headed `time_bkjd,flux_ppm`. The time origin carries through to the fitted epoch. Flux units carry through to the depth. The CLI writes six columns to stdout and the zero-based winner, internal seconds and input count to stderr. An invalid request exits with code 2. A score of zero means there was no admissible dimming box at that trial.
 

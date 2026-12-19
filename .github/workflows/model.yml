@@ -1,0 +1,22 @@
+name: Check the discrete model
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'model/**'
+      - 'tools/math.sh'
+      - 'tools/toolchain.sh'
+      - '.github/workflows/model.yml'
+      - 'MODULE.bazel'
+      - '.bazelversion'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: tools/math.sh
