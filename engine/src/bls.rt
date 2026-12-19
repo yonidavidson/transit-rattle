@@ -1,0 +1,142 @@
+// One source for the Rattle executable and the browser build.
+// Grid: inclusive period endpoints, phase bins [j/B, (j+1)/B).
+#![dialect(Rust)]
+
+#[total]
+fn bin_limit(index: usize, bins: usize) -> usize
+    ensures { bins ≡ 0 → result ≡ 0 }
+    ensures { 0 < bins → result < bins }
+    ensures { index < bins → result ≡ index }
+    ensures { bins ≤ index → result ≡ bins - 1 }
+{
+    if bins == 0 { 0 } else if index < bins { index } else { bins - 1 }
+}
+
+#[total]
+fn width_limit(width: usize, bins: usize) -> usize
+    ensures { bins < 2 → result ≡ 0 }
+    ensures { 2 ≤ bins → (0 < result) × (result < bins) }
+    ensures { (0 < width) → width < bins → result ≡ width }
+{
+    if bins < 2 { 0 } else if width == 0 { 1 } else { bin_limit(width, bins) }
+}
+
+#[total]
+fn next_bin(index: usize, bins: usize) -> usize
+    ensures { index + 1 < bins → result ≡ index + 1 }
+    ensures { bins ≤ index + 1 → result ≡ 0 }
+    ensures { 0 < bins → result < bins }
+{
+    if bins == 0 || index >= bins - 1 { 0 } else { index + 1 }
+}
+
+// Fitted rows: period, mid-transit epoch, duration, depth, score, in-box count.
+// An unfit period retains its period with zero in the other five columns.
+pub fn valid(t: &[f64], y: &[f64], ds: &[f64], lo: f64, hi: f64, count: usize, bins: usize) -> bool {
+    if t.len() < 6 || t.len() != y.len() || t.len() > 1000000 ||
+        ds.is_empty() || ds.len() > 32 || count == 0 || count > 1000000 ||
+        bins < 8 || bins > 65536 || !(lo >= 0.000001 && lo <= hi && hi <= 1000000.0) ||
+        (count == 1 && lo != hi) { return false; }
+    for &d in ds {
+        if !(d > 0.0 && d < lo) { return false; }
+    }
+    for i in 0..t.len() {
+        if !(t[i].abs() <= 10000000.0 && y[i].abs() <= 1.0e20) ||
+            (i > 0 && t[i] < t[i - 1]) { return false; }
+    }
+    t[0] < t[t.len() - 1]
+}
+
+fn phase(t: f64, origin: f64, inv: f64) -> f64 {
+    let cycles = (t - origin) * inv;
+    cycles - cycles.floor()
+}
+
+// Centre the observations first so an arbitrary DC offset cancels.
+fn reduce(t: &[f64], y: &[f64], period: f64, mean: f64, sums: &mut [f64], ns: &mut [usize]) {
+    let bins = ns.len();
+    for j in 0..bins { sums[j] = 0.0; ns[j] = 0; }
+    let inv = 1.0 / period;
+    for i in 0..t.len() {
+        let fraction = phase(t[i], t[0], inv);
+        let j = bin_limit((fraction * bins as f64) as usize, bins);
+        sums[j] += y[i] - mean;
+        ns[j] += 1;
+    }
+}
+
+// Slide one circular box through all B starts. A box wraps at the phase seam.
+// delta = mean_out - mean_in.  Maximizing positive delta^2 * n_in*n_out/N
+// minimizes the residual sum of squares among two-level downward steps.
+fn slide(sums: &[f64], ns: &[usize], width: usize, n: usize, total: f64,
+         best: &mut [f64], origin: f64) {
+    let bins = ns.len();
+    let mut incoming = width;
+    let mut inside = 0;
+    let mut sum = 0.0;
+    for j in 0..width { inside += ns[j]; sum += sums[j]; }
+    for start in 0..bins {
+        let outside = n - inside;
+        if inside >= 3 && outside >= 3 {
+            let a = inside as f64;
+            let b = outside as f64;
+            let depth = (total - sum) / b - sum / a;
+            let merit = depth * depth * a * b / (n as f64);
+            if depth > 0.0 && merit > best[4] {
+                let center = (start as f64 + 0.5 * width as f64) / bins as f64;
+                best[1] = origin + (center - center.floor()) * best[0];
+                best[2] = best[0] * width as f64 / bins as f64;
+                best[3] = depth;
+                best[4] = merit;
+                best[5] = a;
+            }
+        }
+        inside = inside - ns[start] + ns[incoming];
+        sum = sum - sums[start] + sums[incoming];
+        incoming = next_bin(incoming, bins);
+    }
+}
+
+// First period, then first requested width, then earliest start wins exact ties.
+pub fn scan(t: &[f64], y: &[f64], ds: &[f64], lo: f64, hi: f64, count: usize,
+            bins: usize, begin: usize, end: usize, rows: &mut [f64]) -> bool {
+    if !valid(t, y, ds, lo, hi, count, bins) || begin >= end ||
+        end > count || rows.len() != (end - begin) * 6 { return false; }
+    let mut mean = 0.0;
+    for &v in y { mean += v; }
+    mean /= y.len() as f64;
+    let mut total = 0.0;
+    let mut ss = 0.0;
+    for &v in y { total += v - mean; ss += (v - mean) * (v - mean); }
+    let variance = ss / (y.len() - 1) as f64;
+    let mut sums = vec![0.0; bins];
+    let mut ns = vec![0usize; bins];
+    let step = if count > 1 { (hi - lo) / (count - 1) as f64 } else { 0.0 };
+    for i in begin..end {
+        let period = if i + 1 == count { hi } else { lo + i as f64 * step };
+        let mut best = [period, 0.0, 0.0, 0.0, 0.0, 0.0];
+        reduce(t, y, period, mean, &mut sums, &mut ns);
+        if variance > 0.0 {
+            for &d in ds {
+                let w = width_limit((d * bins as f64 / period + 0.5) as usize, bins);
+                slide(&sums, &ns, w, y.len(), total, &mut best, t[0]);
+            }
+            best[4] = (best[4] / variance).sqrt();
+        }
+        for col in 0..6 { rows[6 * (i - begin) + col] = best[col]; }
+    }
+    true
+}
+
+pub fn peak(rows: &[f64]) -> usize {
+    let mut winner = 0;
+    for i in 1..rows.len() / 6 {
+        if rows[i * 6 + 4] > rows[winner * 6 + 4] { winner = i; }
+    }
+    winner
+}
+
+pub fn masked(time: f64, period: f64, epoch: f64, duration: f64, scale: f64) -> bool {
+    let p = phase(time, epoch, 1.0 / period);
+    p.min(1.0 - p) * period <= duration * scale * 0.5
+}

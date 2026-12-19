@@ -1,0 +1,51 @@
+#![dialect(Rust)]
+#![targets("x86_64-linux")]
+
+mod bls;
+use std::io::{self, Read};
+use std::time::Instant;
+
+fn run(input: &str) -> Option<bool> {
+    let mut lines = input.lines();
+    let mut args = lines.next()?.split_whitespace();
+    let lo = args.next()?.parse::<f64>().ok()?;
+    let hi = args.next()?.parse::<f64>().ok()?;
+    let n = args.next()?.parse::<usize>().ok()?;
+    let bins = args.next()?.parse::<usize>().ok()?;
+    let all = args.next()?.parse::<usize>().ok()?;
+    let mut ds = Vec::new();
+    for d in args { ds.push(d.parse::<f64>().ok()?); }
+    let mut t = Vec::new();
+    let mut y = Vec::new();
+    for row in lines {
+        let line = row.trim();
+        if line.is_empty() || line == "time_bkjd,flux_ppm" { continue; }
+        let mut fields = line.split(',');
+        t.push(fields.next()?.trim().parse::<f64>().ok()?);
+        y.push(fields.next()?.trim().parse::<f64>().ok()?);
+        if fields.next().is_some() { return None; }
+    }
+    if !bls::valid(&t, &y, &ds, lo, hi, n, bins) || all > 1 { return None; }
+    let mut rows = vec![0.0; 6 * n];
+    let now = Instant::now();
+    if !bls::scan(&t, &y, &ds, lo, hi, n, bins, 0, n, &mut rows) { return None; }
+    let index = bls::peak(&rows);
+    let elapsed = now.elapsed().as_secs_f64();
+    eprintln!("{} {} {}", index, elapsed, t.len());
+    println!("period_days,epoch_bkjd,duration_days,depth_ppm,score,n_in");
+    for j in 0..n {
+        if all == 1 || j == index {
+            let i = 6 * j;
+            println!("{},{},{},{},{},{}", rows[i], rows[i+1], rows[i+2], rows[i+3], rows[i+4], rows[i+5] as usize);
+        }
+    }
+    Some(true)
+}
+
+fn main() {
+    let mut input = String::new();
+    if io::stdin().read_to_string(&mut input).is_err() || run(&input).is_none() {
+        eprintln!("Expected: min_days max_days trials bins all_rows(0/1) duration_days... then sorted time,flux CSV");
+        std::process::exit(2);
+    }
+}

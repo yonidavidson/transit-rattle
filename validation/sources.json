@@ -1,0 +1,170 @@
+[
+  {
+    "source": "https://archive.stsci.edu/missions/kepler/lightcurves/0086/008692861/kplr008692861-2009166043257_llc.fits",
+    "sha256": "0c52e3aafce172d2c99b0087cc96f4c0e908968e415ad94d1cbc2e3fdf21710e",
+    "rows": 1639,
+    "good": 1383,
+    "used": 1383,
+    "quarter": 1
+  },
+  {
+    "source": "https://archive.stsci.edu/missions/kepler/lightcurves/0086/008692861/kplr008692861-2009259160929_llc.fits",
+    "sha256": "305e5eaaca935c39666435e9da271af166aa617f22c0e32e5773561a056cfa8d",
+    "rows": 4354,
+    "good": 3740,
+    "used": 3740,
+    "quarter": 2
+  },
+  {
+    "source": "https://archive.stsci.edu/missions/kepler/lightcurves/0086/008692861/kplr008692861-2009350155506_llc.fits",
+    "sha256": "563b1a60ff2d2d5ed325c93af77b11954c8c483fa98ca3cda6a1852fe1f19189",
+    "rows": 4370,
+    "good": 3791,
+    "used": 3791,
+    "quarter": 3
+  },
+  {
+    "source": "https://archive.stsci.edu/missions/kepler/lightcurves/0086/008692861/kplr008692861-2010078095331_llc.fits",
+    "sha256": "3f4c0cae0cd9e104389a1ff44ce7c4375864b9029f9969ff5095543e17c2a6b7",
+    "rows": 4397,
+    "good": 3525,
+    "used": 3525,
+    "quarter": 4
+  },
+  {
+    "source": "https://archive.stsci.edu/missions/kepler/lightcurves/0086/008692861/kplr008692861-2010174085026_llc.fits",
+    "sha256": "32463d0fa33da7d2a41b02a5541a19b2943b68ea5ceb3a153860361ac40af07c",
+    "rows": 4634,
+    "good": 4115,
+    "used": 4115,
+    "quarter": 5
+  },
+  {
+    "source": "https://archive.stsci.edu/missions/kepler/lightcurves/0086/008692861/kplr008692861-2010265121752_llc.fits",
+    "sha256": "8894f3d91c32e33fcdb0f023b64a7671b8fff5c023b2c21e05277cd8dfa8b9be",
+    "rows": 4398,
+    "good": 4011,
+    "used": 4011,
+    "quarter": 6
+  },
+  {
+    "source": "https://archive.stsci.edu/missions/kepler/lightcurves/0086/008692861/kplr008692861-2010355172524_llc.fits",
+    "sha256": "e2508c18b15866cd81a9fcb986157ccd10abb8ece57cda802ba80320990dd67b",
+    "rows": 4375,
+    "good": 3820,
+    "used": 3820,
+    "quarter": 7
+  },
+  {
+    "source": "https://archive.stsci.edu/missions/kepler/lightcurves/0086/008692861/kplr008692861-2011073133259_llc.fits",
+    "sha256": "2a91205f2f40e494da7fea65d7932e54735ac67bedc5584e87f8e9f685ad11c0",
+    "rows": 3279,
+    "good": 2767,
+    "used": 2767,
+    "quarter": 8
+  },
+  {
+    "source": "https://archive.stsci.edu/missions/kepler/lightcurves/0086/008692861/kplr008692861-2011177032512_llc.fits",
+    "sha256": "e0b63002b079484001410752ab27b192f6e67e9690ac3b0679e584fa92538ce7",
+    "rows": 4768,
+    "good": 4338,
+    "used": 4338,
+    "quarter": 9
+  },
+  {
+    "source": "https://archive.stsci.edu/missions/kepler/lightcurves/0086/008692861/kplr008692861-2011271113734_llc.fits",
+    "sha256": "26bc878a4c0378c43917f06396ca680d4935622f8a212b4ecccd10c20e6a34c7",
+    "rows": 4573,
+    "good": 4067,
+    "used": 4067,
+    "quarter": 10
+  },
+  {
+    "source": "https://archive.stsci.edu/missions/kepler/lightcurves/0086/008692861/kplr008692861-2012004120508_llc.fits",
+    "sha256": "8317611d9c5ec218c6f46c99edf9bcdc2e7b209dbe2cbb76970a0def15d0c3c5",
+    "rows": 4754,
+    "good": 3829,
+    "used": 3829,
+    "quarter": 11
+  },
+  {
+    "source": "https://archive.stsci.edu/missions/kepler/lightcurves/0086/008692861/kplr008692861-2012088054726_llc.fits",
+    "sha256": "c7a50f20bab2aa8f5f38021da253bb74dc7bd3410ee40ef95ffe0e3448a6beab",
+    "rows": 4044,
+    "good": 3181,
+    "used": 3181,
+    "quarter": 12
+  },
+  {
+    "source": "https://archive.stsci.edu/missions/kepler/lightcurves/0086/008692861/kplr008692861-2012179063303_llc.fits",
+    "sha256": "71cc4b59b707bbb5e8d69584d6fb08819b5b6977da12f70a382302cded732b33",
+    "rows": 4421,
+    "good": 3876,
+    "used": 3876,
+    "quarter": 13
+  },
+  {
+    "source": "https://archive.stsci.edu/missions/kepler/lightcurves/0086/008692861/kplr008692861-2012277125453_llc.fits",
+    "sha256": "75013895c6eaf676e842d91bbfc39ff5c089f0aaa91306cfeb4341b0c9405501",
+    "rows": 4757,
+    "good": 4025,
+    "used": 4025,
+    "quarter": 14
+  },
+  {
+    "source": "https://archive.stsci.edu/missions/kepler/lightcurves/0086/008692861/kplr008692861-2013011073258_llc.fits",
+    "sha256": "593b12206494a8e7d427f9610a6623741ab24b8a1327b056024a87ab29d09119",
+    "rows": 4780,
+    "good": 4126,
+    "used": 4126,
+    "quarter": 15
+  },
+  {
+    "source": "https://archive.stsci.edu/missions/kepler/lightcurves/0086/008692861/kplr008692861-2013098041711_llc.fits",
+    "sha256": "16d16d1c2c6bc7717d6c9d31997170e8a1ad25b3804e506b180fe18ad7f5f6a4",
+    "rows": 4203,
+    "good": 3168,
+    "used": 3168,
+    "quarter": 16
+  },
+  {
+    "source": "https://archive.stsci.edu/missions/kepler/lightcurves/0086/008692861/kplr008692861-2013131215648_llc.fits",
+    "sha256": "72fe0b77e2f20e319a350f33b025ab799973386ee7fa533f7c1da4cac402ee36",
+    "rows": 1556,
+    "good": 1176,
+    "used": 1176,
+    "quarter": 17
+  },
+  {
+    "source": "https://archive.stsci.edu/missions/kepler/lightcurves/0106/010666592/kplr010666592-2009131105131_llc.fits",
+    "sha256": "76fd5040e34fdb191927d8cd0a5c03ca1f621a12cc43111047df66acba6472f9",
+    "rows": 476,
+    "good": 438,
+    "used": 438,
+    "quarter": 0
+  },
+  {
+    "source": "https://archive.stsci.edu/missions/kepler/lightcurves/0106/010666592/kplr010666592-2009166043257_llc.fits",
+    "sha256": "37faa7dc82fa5d9ec6d794369d93def0d78a49c91e61cf19bb4cafe571bb8f6c",
+    "rows": 1639,
+    "good": 1434,
+    "used": 1434,
+    "quarter": 1
+  },
+  {
+    "source": "https://archive.stsci.edu/missions/kepler/lightcurves/0106/010666592/kplr010666592-2009259160929_llc.fits",
+    "sha256": "2a10ce0fa87e8a757e6d66a740669bcf94a704eecf0646bbf898ad91b402fc08",
+    "rows": 4354,
+    "good": 2037,
+    "used": 2037,
+    "quarter": 2
+  },
+  {
+    "source": "https://archive.stsci.edu/missions/kepler/lightcurves/0106/010666592/kplr010666592-2009350155506_llc.fits",
+    "sha256": "b8e9ba03f18bf4d469ba6052d8d948bb8cd2fff287d88364a8ce8e808d627a09",
+    "rows": 4370,
+    "good": 2861,
+    "used": 2861,
+    "quarter": 3
+  }
+]

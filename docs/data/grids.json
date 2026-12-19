@@ -1,0 +1,5 @@
+{
+  "k69":{"label":"Kepler-69","kic":"8692861","lo":8,"hi":18,"trials":10001,"bins":1024,"durations":[0.09,0.12,0.15,0.18,0.22]},
+  "k69c":{"label":"Kepler-69 · masked","kic":"8692861","lo":200,"hi":270,"trials":7001,"bins":8192,"durations":[0.2,0.3,0.4,0.5,0.6]},
+  "hat7":{"label":"HAT-P-7","kic":"10666592","lo":1,"hi":4,"trials":12001,"bins":512,"durations":[0.1,0.14,0.16,0.20]}
+}

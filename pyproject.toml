@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "transit-rattle"
+version = "0.1.0"
+description = "Python interface to the native Transit Rattle transit search"
+requires-python = ">=3.10"
+authors = [{name = "Transit Rattle contributors"}]
+readme = "README.md"
+
+[tool.setuptools.packages.find]
+where = ["python"]
