@@ -1,92 +1,277 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Transit Rattle · Find another world</title>
-<meta name="description" content="Search real NASA Kepler light curves for two planets. Change the noise, mask a transit and compare Rattle with Astropy.">
-<meta name="theme-color" content="#080e17"><link rel="icon" href="icon.svg">
-<meta property="og:image" content="https://yonidavidson.github.io/transit-rattle/poster.jpg">
-<link rel="preload" href="fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script defer src="core.js"></script><script defer src="lab.js"></script>
-</head>
-<body>
-<header id="home"><div class="wrap head"><a class="brand" href="#home"><img src="icon.svg" width="38" height="38" alt="">Transit Rattle</a>
-<nav aria-label="Main"><a href="#lab">Lab</a><a href="#method">Method</a><a href="#results">Results</a><a href="#film">Film</a></nav>
-<a class="code" href="https://github.com/yonidavidson/transit-rattle">GitHub ↗</a></div></header>
-<main>
-<div class="sky"><div class="wrap hero">
-<div class="lead"><div class="kicker"><i></i> Exoplanet laboratory</div>
-<h1>Find another<br><em>world.</em></h1>
-<p>Two planets are hiding in the light of one star. Search nearly four years of NASA Kepler data to find their shadows.</p>
-<div class="actions"><a class="primary" id="launch" href="#lab">Scan Kepler-69 <span>↓</span></a><a href="#film" class="watch"><b>▶</b> Watch film <small>2:00</small></a></div></div>
-<div class="orbit" role="img" aria-label="Illustration of a planet crossing a glowing star, with its size exaggerated">
-<img class="sun" src="sun.webp" fetchpriority="high" alt=""><div class="plane"><div class="planet"></div></div>
-<svg class="rings" viewBox="0 0 600 600" fill="none" aria-hidden="true">
-<circle cx="300" cy="300" r="240" stroke="#f9bf8844" stroke-dasharray="1 6"/>
-<ellipse cx="300" cy="300" rx="302" ry="93" transform="rotate(-20 300 300)" stroke="#fedbb751" stroke-width=".95"/>
-<path d="M45 300h26m458 0h26M300 45v26m0 458v26M386 259l75-75h89" stroke="#ffe4c888"/>
-<circle cx="386" cy="259" r="3" fill="#ffe7bc"/><circle cx="550" cy="184" r="3" fill="#ffe7bc"/>
-</svg>
-<div class="starname">KEPLER-69</div><div class="fig">01 &nbsp; / &nbsp; TRANSIT ILLUSTRATION</div><button id="motion" aria-label="Pause orbit" title="Pause orbit">Ⅱ</button>
-</div></div></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Transit Rattle · Find another world</title>
+    <meta
+      name="description"
+      content="Search real NASA Kepler light curves for two planets. Change the noise, mask a transit and compare Rattle with Astropy."
+    />
+    <meta name="theme-color" content="#080e17" />
+    <link rel="icon" href="icon.svg" />
+    <meta property="og:image" content="https://yonidavidson.github.io/transit-rattle/poster.jpg" />
+    <link rel="preload" href="fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="core.js"></script>
+    <script defer src="lab.js"></script>
+  </head>
+  <body>
+    <header id="home">
+      <div class="wrap head">
+        <a class="brand" href="#home"
+          ><img src="icon.svg" width="38" height="38" alt="" />Transit Rattle</a
+        >
+        <nav aria-label="Main">
+          <a href="#lab">Lab</a><a href="#method">Method</a><a href="#results">Results</a
+          ><a href="#film">Film</a>
+        </nav>
+        <a class="code" href="https://github.com/yonidavidson/transit-rattle">GitHub ↗</a>
+      </div>
+    </header>
+    <main>
+      <div class="sky">
+        <div class="wrap hero">
+          <div class="lead">
+            <div class="kicker"><i></i> Exoplanet laboratory</div>
+            <h1>Find another<br /><em>world.</em></h1>
+            <p>
+              Two planets are hiding in the light of one star. Search nearly four years of NASA Kepler
+              data to find their shadows.
+            </p>
+            <div class="actions">
+              <a class="primary" id="launch" href="#lab">Scan Kepler-69 <span>↓</span></a
+              ><a href="#film" class="watch"
+                ><b aria-hidden="true"></b> Watch film <small>2:00</small></a
+              >
+            </div>
+          </div>
+          <div
+            class="orbit"
+            role="img"
+            aria-label="Illustration of a planet crossing a glowing star, with its size exaggerated"
+          >
+            <img class="sun" src="sun.webp" fetchpriority="high" alt="" />
+            <div class="plane"><div class="planet"></div></div>
+            <svg class="rings" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+              <circle cx="300" cy="300" r="240" stroke="#f9bf8844" stroke-dasharray="1 6" />
+              <ellipse
+                cx="300"
+                cy="300"
+                rx="302"
+                ry="93"
+                transform="rotate(-20 300 300)"
+                stroke="#fedbb751"
+                stroke-width=".95"
+              />
+              <path d="M45 300h26m458 0h26M300 45v26m0 458v26M386 259l75-75h89" stroke="#ffe4c888" />
+              <circle cx="386" cy="259" r="3" fill="#ffe7bc" />
+              <circle cx="550" cy="184" r="3" fill="#ffe7bc" />
+            </svg>
+            <div class="starname">KEPLER-69</div>
+            <div class="fig">01 &nbsp; / &nbsp; TRANSIT ILLUSTRATION</div>
+            <button id="motion" aria-label="Pause orbit" title="Pause orbit">Ⅱ</button>
+          </div>
+        </div>
+      </div>
 
-<section class="wrap block" id="lab">
-<div class="kicker">01 &nbsp; / &nbsp; Interactive lab</div>
-<div class="sectionhead"><h2>Read the <em>starlight.</em></h2>
-<label class="select">Star <select id="star"><option value="k69">Kepler-69</option><option value="hat7">HAT-P-7</option></select></label></div>
-<div class="bench">
-<div class="controls">
-<div class="tag" id="object">NASA KEPLER</div>
-<h3 id="headline">Look for a repeating dip</h3>
-<p id="explain">A passing planet makes the star look slightly dimmer. Scan a range of orbital periods to find a pattern.</p>
-<div class="level"><label for="noise">Added noise</label><output id="db" for="noise">0 ppm</output></div>
-<input type="range" min="0" max="2500" step="50" value="0" id="noise">
-<div class="sub">Extra scatter in parts per million</div>
-<button id="run" class="primary" disabled>Loading observations…</button>
-<button id="second" hidden>Mask b and find c →</button>
-<button class="quiet" id="reset" hidden>Reset experiment</button>
-</div>
-<div class="scope">
-<div class="views" role="group" aria-label="Plot"><button data-view="raw" aria-pressed="true">Light curve</button><button data-view="scan" aria-pressed="false" disabled>Search</button><button data-view="fold" aria-pressed="false" disabled>Folded</button></div>
-<p id="readout" aria-live="polite">Reading the telescope data…</p>
-<progress id="progress" max="1" value="0" aria-label="Search progress" hidden></progress>
-<div class="chart"><canvas id="plot" role="img" aria-label="Brightness measurements over time"></canvas></div>
-<p class="hint" id="hint"></p>
-<div id="fit" hidden><dl><div><dt>Period</dt><dd id="period"></dd></div><div><dt>Depth</dt><dd id="depth"></dd></div><div><dt>Duration</dt><dd id="length"></dd></div><div><dt>Score</dt><dd id="score"></dd></div></dl></div>
-<div class="under"><span id="speed">Local calculation · WebAssembly</span><a href="data/k69.csv" id="raw" download>Observations ↓</a><button id="save" hidden>Scan CSV ↓</button></div>
-</div></div>
-<details><summary>What is the search measuring?</summary>
-<p>Period is the time between crossings. Duration is the width of one dip. Depth is how much dimmer the star looks during a crossing, measured in parts per million (ppm). The score divides that depth by an estimated uncertainty based on the scatter in this light curve. A larger score signals a stronger pattern. It is not a probability.</p>
-<p>Changing the noise adds the same sequence of artificial random errors at a new strength. The telescope data stay untouched. The second scan excludes observations close to the first crossing and tests much longer periods. Try the raw view to see the excluded points.</p></details>
-</section>
+      <section class="wrap block" id="lab">
+        <div class="kicker">01 &nbsp; / &nbsp; Lab</div>
+        <div class="sectionhead">
+          <h2>Read the <em>starlight.</em></h2>
+          <label class="select"
+            >Star
+            <select id="star">
+              <option value="k69">Kepler-69</option>
+              <option value="hat7">HAT-P-7</option>
+            </select></label
+          >
+        </div>
+        <div class="bench">
+          <div class="controls">
+            <div class="tag" id="object">NASA KEPLER</div>
+            <h3 aria-live="polite" id="headline">Look for a repeating dip</h3>
+            <p id="explain">
+              A passing planet makes the star look slightly dimmer. Scan a range of orbital periods to
+              find a pattern.
+            </p>
+            <div class="adjust">
+              <div class="level">
+                <label for="noise">Added noise</label><output id="db" for="noise">0 ppm</output>
+              </div>
+              <input type="range" min="0" max="2500" step="50" value="0" id="noise" />
+              <div class="sub">Extra scatter in parts per million</div>
+            </div>
+            <button id="run" class="primary" disabled>Loading observations…</button>
+            <button id="second" class="primary" hidden>Mask b and find c →</button>
+            <button class="quiet" id="reset" hidden>Reset experiment</button>
+          </div>
+          <div class="scope">
+            <div class="views" role="group" aria-label="Plot">
+              <button data-view="raw" aria-pressed="true">Light curve</button
+              ><button data-view="scan" aria-pressed="false" disabled>Search</button
+              ><button data-view="fold" aria-pressed="false" disabled>Folded</button>
+            </div>
+            <p id="readout" aria-live="polite">Reading the telescope data…</p>
+            <progress id="progress" max="1" value="0" aria-label="Search progress" hidden></progress>
+            <div class="chart">
+              <canvas id="plot" role="img" aria-label="Brightness measurements over time"></canvas>
+            </div>
+            <p class="hint" id="hint"></p>
+            <div id="fit" hidden>
+              <dl>
+                <div>
+                  <dt>Period</dt>
+                  <dd id="period"></dd>
+                </div>
+                <div>
+                  <dt>Depth</dt>
+                  <dd id="depth"></dd>
+                </div>
+                <div>
+                  <dt>Duration</dt>
+                  <dd id="length"></dd>
+                </div>
+                <div>
+                  <dt>Score</dt>
+                  <dd id="score"></dd>
+                </div>
+              </dl>
+            </div>
+            <div class="under">
+              <span id="speed">Local calculation · WebAssembly</span
+              ><a href="data/k69.csv" id="raw" download>Observations ↓</a
+              ><button id="save" hidden>Scan CSV ↓</button>
+            </div>
+          </div>
+        </div>
+        <details>
+          <summary>What is the search measuring?</summary>
+          <p>
+            Period is the time between crossings. Duration is the width of one dip. Depth is how much
+            dimmer the star looks during a crossing, measured in parts per million (ppm). The score
+            divides that depth by an estimated uncertainty based on the scatter in this light curve. A
+            larger score signals a stronger pattern. It is not a probability.
+          </p>
+          <p>
+            Changing the noise adds the same sequence of artificial random errors at a new strength. The
+            telescope data stay untouched. The second scan excludes observations close to the first
+            crossing and tests much longer periods. Open Light curve to see the excluded points.
+          </p>
+        </details>
+      </section>
 
-<section class="wrap block" id="method">
-<div class="kicker">02 &nbsp; / &nbsp; Box Least Squares</div>
-<h2>How a dip becomes <em>an orbit.</em></h2>
-<div class="steps">
-<article><svg viewBox="0 0 300 90" aria-hidden="true"><path d="M4 28h32l5 38h15l6-38h60l5 38h15l6-38h60l5 38h15l6-38h62"/><path class="warm" d="M92 12v62M178 12v62M264 12v62"/></svg><h3>1. Pick a period</h3><p>Try an orbital period, for example 14 days. Cut the light curve into strips of that length.</p></article>
-<article><svg viewBox="0 0 300 90" aria-hidden="true"><path d="M8 15h116l8 22h30l9-22h121M8 32h116l8 22h30l9-22h121M8 49h116l8 22h30l9-22h121"/><path class="warm" d="M122 6v75m50-75v75"/></svg><h3>2. Stack the strips</h3><p>Place each reading by its position in the orbit. At the right period, even faint dips line up.</p></article>
-<article><svg viewBox="0 0 300 90" aria-hidden="true"><path d="M8 21l14 4 14-9 14 7 14-2 14 3 14-7 14 6 14-2 14 42 14 6 14-4 14-45 14 3 14-5 14 3 14-2 14 5 14-4 14-2 14 7"/><path class="warm" d="M6 21h120v44h43V21h125"/></svg><h3>3. Fit a shadow</h3><p>Slide a box across the stack. Test several widths and keep the strongest downward step for each trial period.</p></article>
-</div>
-<p class="note">The search uses equal weights and fixed phase bins. Pulsating stars, eclipsing stars and instrument effects can also create repeating dips. These examples revisit known planets. A peak alone cannot confirm a planet.</p>
-<a href="https://github.com/yonidavidson/transit-rattle/blob/main/validation/REPORT.md">Read the method and its limits ↗</a>
-</section>
+      <section class="wrap block" id="method">
+        <div class="kicker">02 &nbsp; / &nbsp; Box Least Squares</div>
+        <h2>How a dip becomes <em>an orbit.</em></h2>
+        <div class="steps">
+          <article>
+            <svg viewBox="0 0 300 90" aria-hidden="true">
+              <path d="M4 28h32l5 38h15l6-38h60l5 38h15l6-38h60l5 38h15l6-38h62" />
+              <path class="warm" d="M92 12v62M178 12v62M264 12v62" />
+            </svg>
+            <h3>1. Pick a period</h3>
+            <p>
+              Try an orbital period, for example 14 days. Cut the light curve into strips of that length.
+            </p>
+          </article>
+          <article>
+            <svg viewBox="0 0 300 90" aria-hidden="true">
+              <path d="M8 15h116l8 22h30l9-22h121M8 32h116l8 22h30l9-22h121M8 49h116l8 22h30l9-22h121" />
+              <path class="warm" d="M122 6v75m50-75v75" />
+            </svg>
+            <h3>2. Stack the strips</h3>
+            <p>
+              Place each reading by its position in the orbit. At the right period, even faint dips line
+              up.
+            </p>
+          </article>
+          <article>
+            <svg viewBox="0 0 300 90" aria-hidden="true">
+              <path
+                d="M8 21l14 4 14-9 14 7 14-2 14 3 14-7 14 6 14-2 14 42 14 6 14-4 14-45 14 3 14-5 14 3 14-2 14 5 14-4 14-2 14 7"
+              />
+              <path class="warm" d="M6 21h120v44h43V21h125" />
+            </svg>
+            <h3>3. Fit a shadow</h3>
+            <p>
+              Slide a box across the stack. Test several widths and keep the strongest downward step for
+              each trial period.
+            </p>
+          </article>
+        </div>
+        <p class="note">
+          The search uses equal weights and fixed phase bins. Pulsating stars, eclipsing stars and
+          instrument effects can also create repeating dips. These examples revisit known planets. A peak
+          alone cannot confirm a planet.
+        </p>
+        <a href="https://github.com/yonidavidson/transit-rattle/blob/main/validation/REPORT.md"
+          >Read the method and its limits ↗</a
+        >
+      </section>
 
-<section class="wrap block" id="results">
-<div class="kicker">03 &nbsp; / &nbsp; Native benchmarks</div>
-<h2>Do the searches <em>agree?</em></h2>
-<p class="intro" id="takeaway">Rattle and Astropy selected the same periods on all three grids. Their estimates of transit depth differ because the two searches place their boxes differently.</p>
-<table><thead><tr><th>Signal</th><th>Period</th><th>Rattle</th><th>Astropy</th></tr></thead><tbody id="timings"></tbody></table>
-<p class="note">Median search time from five paired runs on one Linux x86-64 machine, excluding file input and plotting. Astropy uses its fast BLS method. Your phone runs a separate Rust/Wasm build of the same numerical source. The time in the lab measures your device.</p>
-<details><summary>What did we verify?</summary><p id="proof"></p><p>We compared all six numerical outputs across 29,003 trial periods between native Rattle and the browser build. The separate small-grid test checks the sliding search against direct enumeration. Neither check establishes that a signal is caused by a planet.</p></details>
-<a href="https://github.com/yonidavidson/transit-rattle/tree/main/validation">Inspect raw timings and tests ↗</a>
-</section>
-<section class="wrap block movie" id="film">
-<div><div class="kicker">04 &nbsp; / &nbsp; The film</div><h2>One star.<br><em>Two shadows.</em></h2>
-<p>Follow the search from a noisy light curve to two distinct orbits.</p><a href="transit.mp4" download>Download film ↓</a></div>
-<video controls playsinline preload="none" poster="poster.jpg" aria-label="One star, two shadows"><source src="transit.mp4" type="video/mp4"><track default label="English" kind="captions" srclang="en" src="captions.vtt"></video>
-</section>
-</main>
-<footer><div class="wrap"><span>Transit Rattle · Research preview</span><a href="https://archive.stsci.edu/missions/kepler/lightcurves/">NASA Kepler / MAST ↗</a><a href="https://github.com/yonidavidson/transit-rattle">Source code ↗</a><a href="#home">Back to top ↑</a></div></footer>
-</body></html>
+      <section class="wrap block" id="results">
+        <div class="kicker">03 &nbsp; / &nbsp; Native benchmarks</div>
+        <h2>Do the searches <em>agree?</em></h2>
+        <p class="intro" id="takeaway">
+          Rattle and Astropy selected the same periods on all three grids. Their estimates of transit
+          depth differ because the two searches place their boxes differently.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Signal</th>
+              <th>Period</th>
+              <th>Rattle</th>
+              <th>Astropy</th>
+            </tr>
+          </thead>
+          <tbody id="timings"></tbody>
+        </table>
+        <p class="note">
+          Median search time from five paired runs on one Linux x86-64 machine, excluding file input and
+          plotting. Astropy uses its fast BLS method. Your phone runs a separate Rust/Wasm build of the
+          same numerical source. The time in the lab measures your device.
+        </p>
+        <details>
+          <summary>What did we verify?</summary>
+          <p id="proof"></p>
+          <p>
+            We compared all six numerical outputs across 29,003 trial periods between native Rattle and
+            the browser build. The separate small-grid test checks the sliding search against direct
+            enumeration. Neither check establishes that a signal is caused by a planet.
+          </p>
+        </details>
+        <a href="https://github.com/yonidavidson/transit-rattle/tree/main/validation"
+          >Inspect raw timings and tests ↗</a
+        >
+      </section>
+      <section class="wrap block movie" id="film">
+        <div>
+          <div class="kicker">04 &nbsp; / &nbsp; The film</div>
+          <h2>One star.<br /><em>Two shadows.</em></h2>
+          <p>Follow the search from a noisy light curve to two distinct orbits.</p>
+          <a href="transit.mp4" download>Download film ↓</a>
+        </div>
+        <video
+          controls
+          playsinline
+          preload="none"
+          poster="poster.jpg"
+          aria-label="One star, two shadows"
+        >
+          <source src="transit.mp4" type="video/mp4" />
+          <track default label="English" kind="captions" srclang="en" src="captions.vtt" />
+        </video>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span>Transit Rattle · Research preview</span
+        ><a href="https://archive.stsci.edu/missions/kepler/lightcurves/">NASA Kepler / MAST ↗</a
+        ><a href="https://github.com/yonidavidson/transit-rattle">Source code ↗</a
+        ><a href="#home">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "k69": {
+    "n": 58938,
+    "native_cli_kib": 4240,
+    "python_astropy_kib": 57320
+  },
+  "k69c": {
+    "n": 57461,
+    "native_cli_kib": 4036,
+    "python_astropy_kib": 57228
+  },
+  "hat7": {
+    "n": 6770,
+    "native_cli_kib": 1480,
+    "python_astropy_kib": 55416
+  }
+}

@@ -1,0 +1,22 @@
+name: Full Rattle build
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'engine/**'
+      - 'tools/prove.sh'
+      - 'tools/toolchain.sh'
+      - 'MODULE.bazel'
+      - '.bazelversion'
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: tools/prove.sh
+      - run: TRANSIT_BIN=bazel-bin/engine/transit node tests/parity.cjs

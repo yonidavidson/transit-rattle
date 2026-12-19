@@ -27,6 +27,8 @@ with sync_playwright() as harness:
         page.wait_for_selector('#fit:visible')
         assert page.inner_text('#period')=='13.722 d',page.inner_text('#period')
         fits()
+        if width<600:
+            assert page.locator('#plot').bounding_box()['y'] + page.locator('#plot').bounding_box()['height'] <= height
         page.locator('#lab').screenshot(path=f'build/lab{width}.png')
         page.click('[data-view=scan]')
         assert 'winning' in page.inner_text('#hint')
