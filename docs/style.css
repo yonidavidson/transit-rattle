@@ -937,3 +937,56 @@ footer span {
     font-size: 18px;
   }
 }
+
+#personal {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+#local-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 580px;
+  padding: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+#local-form label {
+  color: var(--dim);
+  font-size: 14px;
+  min-width: 0;
+}
+#local-form input,
+#local-form select {
+  display: block;
+  min-height: 48px;
+  width: 100%;
+  border: 1px solid #415268;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 16px;
+  padding: 9px 10px;
+  margin-top: 5px;
+}
+#local-form input[type="file"] {
+  font-size: 14px;
+}
+#local-form .whole {
+  grid-column: 1/-1;
+}
+#problem {
+  color: #ffba85;
+  font-size: 15px;
+  margin: 0;
+}
+#local-form input::file-selector-button {
+  background: var(--line);
+  border: none;
+  border-radius: 6px;
+  color: var(--paper);
+  padding: 7px;
+  cursor: pointer;
+  margin-right: 9px;
+}

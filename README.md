@@ -12,6 +12,8 @@ A small, independent [Box Least Squares](https://doi.org/10.1051/0004-6361:20020
 2. Choose **Mask b and find c**. After excluding 1,477 observations near that first crossing, a second search finds **242.47 days**. Only 133 remaining measurements fall in this box.
 3. Switch between the original light curve, the search scores and the folded view. Export every trial as CSV. Try HAT-P-7, or raise the noise to see when a peak stops winning.
 
+Select **Search your own light curve** underneath the plot to fit local data. Use a sorted CSV of time in days and detrended residual brightness in ppm, with an optional `time_days,flux_ppm` header. You can adjust the grid and box durations. The web form accepts up to 100,000 rows or 8 MiB. The CLI accepts up to a million samples. For a quick check, [download the HAT-P-7 example](docs/data/hat7.csv) and run it with the form defaults.
+
 All browser calculations run on the device. The website includes prepared light curves and a worker that runs a WebAssembly build of the numerical source. The star is an illustration. The plotted measurements come from NASA Kepler.
 
 ## What is implemented
@@ -22,6 +24,10 @@ All browser calculations run on the device. The website includes prepared light 
 - [Benchmarks](validation/benchmark.json), [injection tests](validation/injection.json), [data provenance](validation/sources.json), [film source and narration](film/README.md).
 
 This is a research preview of equal-weight, binned, downward boxes. It does not implement weighted observations, a physical transit model, automatic vetting or the full Lightkurve or Astropy API. The targeted grids revisit known signals. No planet discovery or confirmation is claimed.
+
+## Download a build
+
+Each successful [test workflow](https://github.com/yonidavidson/transit-rattle/actions/workflows/ci.yml) produces a Linux x86-64 archive with the fast, unproved native CLI, Python wheel and SHA-256 checksums. To use a build, open a successful run and download its artifact while signed in to GitHub. Unzip the download and extract the tarball. Run `sha256sum -c SHA256SUMS` inside the extracted directory. The wheel can use the executable from that directory by setting `export TRANSIT_BIN="$PWD/transit-rattle"`. The steps below build from source.
 
 ## Native quick start
 

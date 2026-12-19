@@ -53,6 +53,24 @@ with sync_playwright() as harness:
             assert 'noise added' in page.inner_text('#readout')
             page.click('#reset')
             assert page.inner_text('#db')=='0 ppm'
+            page.click('#personal summary')
+            fits()
+            page.set_input_files('#file',dict(name='bad.csv', mimeType='text/csv',
+                buffer=b"0,1\n1,1\n3,1\n2,1\n4,1\n5,1\n"))
+            page.click('#local-scan')
+            page.wait_for_selector('#problem:visible')
+            assert 'out of order' in page.inner_text('#problem')
+            page.set_input_files('#file','docs/data/hat7.csv')
+            page.click('#local-scan')
+            page.wait_for_selector('#fit:visible')
+            assert page.inner_text('#period')=='2.20475 d'
+            assert page.inner_text('#headline')=='Strongest repeating dip'
+            assert page.is_hidden('#raw')
+            assert page.input_value('#star')=='local'
+            fits()
+            page.select_option('#star','k69')
+            page.wait_for_selector('#run:enabled')
+            assert page.is_visible('#raw')
             page.evaluate("document.querySelector('video').muted=true;document.querySelector('video').play()")
             page.wait_for_function("document.querySelector('video').currentTime>0.1")
         assert page.locator('#timings tr').count()==3

@@ -11,10 +11,10 @@ jobs:
       RUNS: 1
       BENCH_OUT: build/ci.json
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: python -m pip install numpy scipy astropy playwright
@@ -25,3 +25,21 @@ jobs:
       - run: tools/web.sh && node tests/parity.cjs
       - run: python tools/benchmark.py
       - run: python tests/site.py
+
+      - name: Build and smoke-test the Python wheel
+        run: |
+          python -m pip wheel --no-deps --wheel-dir build/dist .
+          python -m pip install --no-deps build/dist/*.whl
+          PYTHONPATH="" TRANSIT_BIN="$PWD/build/transit" python examples/two_planets.py
+      - name: Package the fast Linux build and wheel
+        run: |
+          mkdir -p build/kit
+          cp build/transit build/kit/transit-rattle
+          cp build/dist/*.whl README.md build/kit/
+          (cd build/kit && sha256sum transit-rattle *.whl > SHA256SUMS)
+          tar -C build/kit -czf build/transit-rattle-linux-x86_64-unproved.tar.gz .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transit-rattle-linux-x86_64-unproved
+          path: build/transit-rattle-linux-x86_64-unproved.tar.gz
+          if-no-files-found: error

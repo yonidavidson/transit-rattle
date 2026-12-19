@@ -1,8 +1,7 @@
 "use strict";
 const $ = (id) => document.getElementById(id),
   num = (n) => n.toLocaleString("en-US");
-const tabs = [...document.querySelectorAll("[data-view]")],
-  repo = "https://github.com/yonidavidson/transit-rattle";
+const tabs = [...document.querySelectorAll("[data-view]")];
 const canvas = $("plot"),
   ctx = canvas.getContext("2d");
 let grids,
@@ -73,7 +72,9 @@ function reset(clearNoise = true) {
   $("speed").textContent = "Local calculation · WebAssembly";
   $("headline").textContent = "Look for a repeating dip";
   $("explain").textContent =
-    "A planet blocks a little light as it crosses its star. Scan for a repeating drop in brightness.";
+    key === "local"
+      ? "Your CSV stays on this device. Run the search again or change the settings below."
+      : "A planet blocks a little light as it crosses its star. Scan for a repeating drop in brightness.";
   if (source) {
     const g = grids[key];
     $("readout").textContent =
@@ -85,7 +86,7 @@ function reset(clearNoise = true) {
       " to " +
       g.hi +
       " days";
-    $("object").textContent = "KIC " + g.kic + "   /   " + g.label;
+    $("object").textContent = key === "local" ? "LOCAL CSV" : "KIC " + g.kic + "   /   " + g.label;
   }
   setButtons();
   show("raw");
@@ -93,6 +94,8 @@ function reset(clearNoise = true) {
 async function load(star, runNow = false) {
   const id = ++generation;
   key = star;
+  $("local-option").hidden = true;
+  $("raw").hidden = false;
   $("star").value = star;
   source = null;
   reset();
@@ -182,7 +185,12 @@ function run(second) {
         Math.abs(p - { hat7: 2.204735, k69: 13.722, k69c: 242.47 }[stage]) <
         { hat7: 0.002, k69: 0.01, k69c: 0.5 }[stage];
       const planet = { hat7: "HAT-P-7 b", k69: "Kepler-69 b", k69c: "Kepler-69 c" }[stage];
-      $("headline").textContent = match ? "Period matches " + planet : "A different peak wins";
+      $("headline").textContent =
+        key === "local"
+          ? "Strongest repeating dip"
+          : match
+            ? "Period matches " + planet
+            : "A different peak wins";
       $("explain").textContent = second
         ? "Excluded " +
           num(source[0].length - d.t.length) +
@@ -212,6 +220,78 @@ function run(second) {
     fail(e.message);
   }
 }
+function readLocalCurve(text) {
+  const lines = text.trim().split(/\r?\n/);
+  if (/^time(?:_days|_bkjd)?\s*,\s*flux(?:_ppm)?$/i.test(lines[0].trim())) lines.shift();
+  if (lines.length < 6 || lines.length > 100000)
+    throw Error("Choose a file with 6 to 100,000 data rows.");
+  const t = new Float64Array(lines.length),
+    y = new Float64Array(lines.length);
+  const decimal = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
+  let highest = 0;
+  for (let j = 0; j < lines.length; j++) {
+    const pair = lines[j].split(",").map((s) => s.trim());
+    if (pair.length !== 2 || !pair.every((s) => decimal.test(s)))
+      throw Error(
+        "Expected two numbers on data row " +
+          (j + 1) +
+          ". Use time_days,flux_ppm as the optional header.",
+      );
+    t[j] = Number(pair[0]);
+    y[j] = Number(pair[1]);
+    if (Math.abs(t[j]) > 1e7 || Math.abs(y[j]) > 1e6)
+      throw Error(
+        "Check the units on data row " +
+          (j + 1) +
+          ". Use days and relative brightness within ±1,000,000 ppm.",
+      );
+    if (j && t[j] < t[j - 1])
+      throw Error("Sort observations by time. Data row " + (j + 1) + " is out of order.");
+    highest = Math.max(highest, Math.abs(y[j]));
+  }
+  if (t[0] === t[t.length - 1]) throw Error("The light curve must cover more than one instant.");
+  return { curve: [t, y], peak: highest };
+}
+
+$("local-form").onsubmit = async (e) => {
+  e.preventDefault();
+  $("problem").hidden = true;
+  $("local-scan").disabled = true;
+  const request = generation;
+  try {
+    const file = $("file").files[0];
+    if (!file || file.size > 8 * 1024 * 1024) throw Error("Choose a CSV up to 8 MiB.");
+    const lo = $("lo").valueAsNumber,
+      hi = $("hi").valueAsNumber,
+      trials = $("trials").valueAsNumber,
+      bins = Number($("bins").value);
+    const durations = $("widths").value.split(",").map(Number);
+    if (!(lo < hi)) throw Error("The upper period must be greater than the lower period.");
+    if (durations.length > 12 || !durations.every((v) => v > 0 && v < lo))
+      throw Error("Use 1–12 positive durations, each shorter than the minimum period.");
+    const [g, content] = await Promise.all([gridData, file.text()]);
+    if (request !== generation) return;
+    const loaded = readLocalCurve(content);
+    ++generation;
+    grids = g;
+    grids.local = { label: "my CSV", lo, hi, trials, bins, durations, peak: loaded.peak };
+    key = "local";
+    source = loaded.curve;
+    $("local-option").hidden = false;
+    $("star").value = "local";
+    $("raw").hidden = true;
+    $("personal").open = false;
+    reset();
+    $("lab").scrollIntoView();
+    run(false);
+  } catch (err) {
+    $("problem").textContent = err.message;
+    $("problem").hidden = false;
+  } finally {
+    $("local-scan").disabled = false;
+  }
+};
+
 $("star").onchange = (e) => load(e.target.value);
 $("launch").onclick = () => {
   if (key === "k69" && source) {
@@ -230,7 +310,10 @@ $("noise").oninput = (e) => {
 tabs.forEach((b) => (b.onclick = () => show(b.dataset.view)));
 $("save").onclick = () => {
   if (!result) return;
-  let csv = "period_days,epoch_bkjd,duration_days,depth_ppm,score,n_in\n";
+  let csv =
+    "period_days," +
+    (key === "local" ? "epoch_days" : "epoch_bkjd") +
+    ",duration_days,depth_ppm,score,n_in\n";
   for (let i = 0; i < result.rows.length; i += 6) csv += result.rows.subarray(i, i + 6).join(",") + "\n";
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
@@ -246,7 +329,7 @@ function draw() {
   canvas.height = Math.round(h * scale);
   ctx.scale(scale, scale);
   if (!source || w < 10) return;
-  const left = 43,
+  const left = key === "local" ? 60 : 43,
     right = w - 13,
     top = 26,
     bottom = h - 29,
@@ -287,7 +370,12 @@ function draw() {
     a = result ? result.y : sigma ? inject(source[1], sigma) : source[1];
   const orange = "#ffaf69";
   if (view === "raw") {
-    const lim = Math.ceil(((key === "hat7" ? 7400 : 820) + sigma * 2.8) / 100) * 100;
+    const lim =
+      Math.ceil(
+        ((key === "local" ? Math.max(1, grids.local.peak) * 1.05 : key === "hat7" ? 7400 : 820) +
+          sigma * 2.8) /
+          100,
+      ) * 100;
     const t0 = t[0],
       span = t[t.length - 1] - t0;
     axes(-lim, lim, "Relative brightness · ppm", "0 d", "Elapsed days", Math.round(span) + " d");

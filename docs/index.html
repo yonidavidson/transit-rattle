@@ -84,6 +84,7 @@
             <select id="star">
               <option value="k69">Kepler-69</option>
               <option value="hat7">HAT-P-7</option>
+              <option value="local" id="local-option" hidden disabled>My CSV</option>
             </select></label
           >
         </div>
@@ -145,6 +146,61 @@
             </div>
           </div>
         </div>
+        <details id="personal">
+          <summary>Search your own light curve</summary>
+          <p>
+            Choose a two-column CSV with time in days and detrended brightness in ppm, centered near
+            zero. Sort by time. Files stay on your device. Try
+            <a href="data/hat7.csv" download>the HAT-P-7 example ↓</a> with the defaults.
+          </p>
+          <form id="local-form">
+            <label class="whole"
+              >Light curve, up to 100,000 rows
+              <input type="file" id="file" accept=".csv,text/csv,text/plain" required
+            /></label>
+            <label
+              >From (days)<input
+                type="number"
+                id="lo"
+                min=".001"
+                max="9999"
+                step="any"
+                value="1"
+                required
+            /></label>
+            <label
+              >To (days)<input
+                type="number"
+                id="hi"
+                min=".001"
+                max="10000"
+                step="any"
+                value="4"
+                required
+            /></label>
+            <label
+              >Trial periods<input type="number" id="trials" min="2" max="20001" value="12001" required
+            /></label>
+            <label
+              >Phase bins<select id="bins">
+                <option>128</option>
+                <option>256</option>
+                <option selected>512</option>
+                <option>1024</option>
+                <option>2048</option>
+                <option>4096</option>
+                <option>8192</option>
+              </select></label
+            >
+            <label class="whole"
+              >Transit durations (days, separated by commas)
+              <input type="text" id="widths" value="0.10, 0.14, 0.16, 0.20" required
+            /></label>
+            <p id="problem" class="whole" role="alert" hidden></p>
+            <button id="local-scan" class="primary whole">Scan my CSV →</button>
+          </form>
+        </details>
+
         <details>
           <summary>What is the search measuring?</summary>
           <p>
